@@ -168,7 +168,7 @@ export const translations: Record<Locale, Translations> = {
 
     // Hero
     hero: {
-      titleLines: ["Leading the future", "through integration"],
+      titleLines: ["Beyond boundaries,", "building what's next"],
       localTime: "Local time at our offices",
       eyebrow: "Inus Group",
       title: "Leading the Future",
@@ -405,7 +405,7 @@ export const translations: Record<Locale, Translations> = {
 
     // Hero
     hero: {
-      titleLines: ["통합을 통해", "미래를 선도합니다"],
+      titleLines: ["경계를 넘어,", "다음을 만듭니다"],
       localTime: "오피스 현지 시각",
       eyebrow: "이너스 그룹",
       title: "통합을 통해",

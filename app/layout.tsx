@@ -5,7 +5,7 @@ import "./globals.css";
 import { LanguageProvider } from "./i18n";
 
 export const metadata: Metadata = {
-  title: "INUS Group | Leading the Future Through Integration",
+  title: "INUS Group | Beyond Boundaries, Building What's Next",
   description:
     "INUS Group integrates logistics, finance, technology, trade, and real estate to drive innovation in global markets. With operations spanning Korea, USA, and Singapore.",
   keywords: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   creator: "INUS Group",
   metadataBase: new URL("https://www.inus-group.com"),
   openGraph: {
-    title: "INUS Group | Leading the Future Through Integration",
+    title: "INUS Group | Beyond Boundaries, Building What's Next",
     description:
       "Integrating logistics, finance, technology, trade, and real estate to drive innovation in global markets.",
     type: "website",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "INUS Group - Leading the Future Through Integration",
+        alt: "INUS Group - Beyond Boundaries, Building What's Next",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "INUS Group | Leading the Future Through Integration",
+    title: "INUS Group | Beyond Boundaries, Building What's Next",
     description:
       "Integrating logistics, finance, technology, trade, and real estate to drive innovation in global markets.",
     images: ["/og-image.svg"],
