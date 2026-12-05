@@ -13,7 +13,7 @@ const images = [
   "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80",
   "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1920&q=80",
   "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1920&q=80",
-  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80",
+  "/sub-property.jpg",
 ];
 
 export const subsidiaryUrls = [
