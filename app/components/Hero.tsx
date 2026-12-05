@@ -1,62 +1,53 @@
 "use client";
 
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useLanguage } from "../i18n";
+import { OfficeClocks } from "./OfficeClocks";
+
+const Globe = dynamic(() => import("./Globe"), { ssr: false });
+
+const CITY_COORDS = [
+  { id: "seoul", lat: 37.52, lng: 126.93 },
+  { id: "singapore", lat: 1.3, lng: 103.84 },
+  { id: "irvine", lat: 33.68, lng: -117.83 },
+  { id: "raleigh", lat: 35.83, lng: -78.61 },
+] as const;
 
 export function Hero() {
-  const { t, locale } = useLanguage();
+  const { t } = useLanguage();
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const cities = CITY_COORDS.map((c) => ({ ...c, label: t.cities[c.id] }));
 
   return (
-    <section className="hero">
-      <div className="hero-content">
-        <span className="hero-eyebrow">{t.hero.eyebrow}</span>
+    <section id="top" className="hero">
+      <div className="hero-globe">
+        <Globe cities={cities} />
+      </div>
+
+      <div className="hero-inner">
         <h1 className="hero-title">
-          {t.hero.title}
-          <br />
-          {locale === "ko" ? (
-            <em>{t.hero.titleHighlight}</em>
-          ) : (
-            <>
-              Through <em>{t.hero.titleHighlight}</em>
-            </>
-          )}
+          {t.hero.titleLines.map((line) => (
+            <span key={line} className="hero-line">
+              <span>{line}</span>
+            </span>
+          ))}
         </h1>
-        <p className="hero-subtitle">{t.hero.subtitle}</p>
-        <div className="hero-cta">
-          <button
-            onClick={() => scrollToSection("subsidiaries")}
-            className="btn btn-primary"
-          >
-            <span>{t.hero.cta.primary}</span>
-            <span className="btn-arrow">→</span>
-          </button>
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="btn btn-outline"
-          >
-            {t.hero.cta.secondary}
-          </button>
+
+        <div className="hero-foot">
+          <p className="hero-subtitle">{t.hero.subtitle}</p>
+          <div className="hero-cta">
+            <a href="#subsidiaries" className="btn btn-primary">
+              {t.hero.cta.primary}
+            </a>
+            <a href="#contact" className="btn btn-outline">
+              {t.hero.cta.secondary}
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="hero-visual">
-        <div className="hero-globe-minimal">
-          <Image
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Earth_Western_Hemisphere_transparent_background.png/600px-Earth_Western_Hemisphere_transparent_background.png"
-            alt="Global Network"
-            className="globe-img"
-            width={600}
-            height={600}
-            priority
-          />
-        </div>
+      <div className="hero-bar">
+        <OfficeClocks />
       </div>
     </section>
   );

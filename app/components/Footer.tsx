@@ -1,26 +1,10 @@
 "use client";
 
 import { useLanguage } from "../i18n";
-
-const websiteUrls = [
-  "https://www.inuslogistics.com/main/",
-  "https://inuslabs.com/",
-  "https://www.inusfinance.com/",
-  "https://www.inustradepartners.com/",
-  "https://www.inusproperty.com/",
-];
+import { subsidiaryUrls } from "./Subsidiaries";
 
 export function Footer() {
   const { t, locale } = useLanguage();
-
-  const scrollToSection = (href: string) => {
-    if (href.startsWith("#")) {
-      const element = document.getElementById(href.slice(1));
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
 
   const quickLinks = [
     { label: t.footer.links.about, href: "#about" },
@@ -28,17 +12,12 @@ export function Footer() {
     { label: t.footer.links.contact, href: "#contact" },
   ];
 
-  const subsidiaryLinks = t.subsidiaries.companies.map((sub, index) => ({
-    label: sub.name,
-    href: websiteUrls[index],
-  }));
-
   const legalLinks = [
-    { label: t.footer.links.privacyPolicy, href: "#" },
-    { label: t.footer.links.termsOfService, href: "#" },
-    { label: t.footer.links.cookiePolicy, href: "#" },
-    { label: t.footer.links.sustainabilityReport, href: "#" },
-    { label: t.footer.links.esgCommitment, href: "#" },
+    t.footer.links.privacyPolicy,
+    t.footer.links.termsOfService,
+    t.footer.links.cookiePolicy,
+    t.footer.links.sustainabilityReport,
+    t.footer.links.esgCommitment,
   ];
 
   return (
@@ -46,82 +25,63 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <div className="footer-logo">
-              <img
-                src="/inus-logo-white.svg"
-                alt={locale === "ko" ? "이너스 그룹" : "INUS Group"}
-                className="footer-logo-img"
-              />
-            </div>
-            <p className="footer-tagline">{t.footer.tagline}</p>
+            <img
+              src="/inus-logo-white.svg"
+              alt={locale === "ko" ? "이너스 그룹" : "INUS Group"}
+              width={155}
+              height={40}
+            />
+            <p>{t.footer.tagline}</p>
           </div>
 
-          <div className="footer-column">
+          <nav className="footer-column" aria-label={t.footer.quickLinks}>
             <h4>{t.footer.quickLinks}</h4>
-            <ul className="footer-links">
+            <ul>
               {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="footer-link"
-                    style={{
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      textAlign: "left",
-                      padding: 0,
-                    }}
-                  >
-                    {link.label}
-                  </button>
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="footer-column">
+          <nav className="footer-column" aria-label={t.footer.ourSubsidiaries}>
             <h4>{t.footer.ourSubsidiaries}</h4>
-            <ul className="footer-links">
-              {subsidiaryLinks.map((link) => (
-                <li key={link.label}>
+            <ul>
+              {t.subsidiaries.companies.map((sub, index) => (
+                <li key={sub.name}>
                   <a
-                    href={link.href}
-                    className="footer-link"
+                    href={subsidiaryUrls[index]}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {link.label}
+                    {sub.name}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="footer-column">
+          <nav className="footer-column" aria-label={t.footer.legal}>
             <h4>{t.footer.legal}</h4>
-            <ul className="footer-links">
-              {legalLinks.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="footer-link">
-                    {link.label}
-                  </a>
+            <ul>
+              {legalLinks.map((label) => (
+                <li key={label}>
+                  <a href="#">{label}</a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copyright">
-            &copy; {new Date().getFullYear()} {t.footer.copyright}
-          </p>
-          <div className="footer-legal">
-            <a href="#">{t.footer.links.privacyPolicy}</a>
-            <a href="#">{t.footer.links.termsOfService}</a>
-            <a href="#">{t.footer.links.cookiePolicy}</a>
-          </div>
-        </div>
+        <p className="footer-copyright">
+          &copy; {new Date().getFullYear()} {t.footer.copyright}
+        </p>
       </div>
+
+      <p className="footer-wordmark" aria-hidden="true">
+        INUS GROUP
+      </p>
     </footer>
   );
 }
