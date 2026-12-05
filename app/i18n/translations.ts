@@ -25,8 +25,20 @@ export interface Translations {
     about: string;
     subsidiaries: string;
     contact: string;
+    openMenu: string;
+    closeMenu: string;
+    switchLanguage: string;
   };
+  cities: {
+    seoul: string;
+    singapore: string;
+    irvine: string;
+    raleigh: string;
+  };
+  stats: { value: string; label: string }[];
   hero: {
+    titleLines: string[];
+    localTime: string;
     eyebrow: string;
     title: string;
     titleHighlight: string;
@@ -50,6 +62,7 @@ export interface Translations {
     titleHighlight: string;
     description: string;
     learnMore: string;
+    visit: string;
     companies: Subsidiary[];
   };
   ecosystem: {
@@ -135,18 +148,36 @@ export const translations: Record<Locale, Translations> = {
       about: "About",
       subsidiaries: "Subsidiaries",
       contact: "Contact",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      switchLanguage: "한국어로 보기",
     },
+
+    cities: {
+      seoul: "Seoul",
+      singapore: "Singapore",
+      irvine: "Irvine",
+      raleigh: "Raleigh",
+    },
+
+    stats: [
+      { value: "5", label: "Companies in one group" },
+      { value: "3", label: "Countries: Korea, the United States, Singapore" },
+      { value: "6", label: "Offices from Hanam to Raleigh" },
+    ],
 
     // Hero
     hero: {
+      titleLines: ["Leading the future", "through integration"],
+      localTime: "Local time at our offices",
       eyebrow: "Inus Group",
       title: "Leading the Future",
       titleHighlight: "Integration",
       subtitle:
         "Integrating logistics, finance, technology, and real estate to drive innovation in global markets. We build connections that transcend boundaries.",
       cta: {
-        primary: "Explore Our Solutions",
-        secondary: "Join Our Vision",
+        primary: "Meet the five companies",
+        secondary: "Contact us",
       },
     },
 
@@ -188,6 +219,7 @@ export const translations: Record<Locale, Translations> = {
       description:
         "The Inus Group ecosystem integrates five specialized subsidiaries to deliver comprehensive solutions across industries.",
       learnMore: "Learn more",
+      visit: "Visit",
       companies: [
         {
           name: "Inus Logistics",
@@ -251,7 +283,7 @@ export const translations: Record<Locale, Translations> = {
       titleHighlight: "Ecosystem",
       description:
         "Creating differentiated value through the fusion of logistics, technology, and finance.",
-      cta: "Discover our approach",
+      cta: "Talk to us",
       features: [
         {
           number: "01",
@@ -299,9 +331,9 @@ export const translations: Record<Locale, Translations> = {
         },
         message: "Message",
         messagePlaceholder: "How can we help you?",
-        submit: "Submit",
+        submit: "Send message",
         sending: "Sending...",
-        success: "Thank you for your message! We'll get back to you soon.",
+        success: "Message sent. We'll get back to you soon.",
         error: "Something went wrong. Please try again later.",
         validation: {
           nameRequired: "Name must be at least 2 characters",
@@ -353,18 +385,36 @@ export const translations: Record<Locale, Translations> = {
       about: "회사소개",
       subsidiaries: "계열사",
       contact: "문의하기",
+      openMenu: "메뉴 열기",
+      closeMenu: "메뉴 닫기",
+      switchLanguage: "View in English",
     },
+
+    cities: {
+      seoul: "서울",
+      singapore: "싱가포르",
+      irvine: "어바인",
+      raleigh: "롤리",
+    },
+
+    stats: [
+      { value: "5", label: "하나의 그룹, 다섯 개의 계열사" },
+      { value: "3", label: "진출 국가: 한국, 미국, 싱가포르" },
+      { value: "6", label: "하남에서 롤리까지, 여섯 개의 오피스" },
+    ],
 
     // Hero
     hero: {
+      titleLines: ["통합을 통해", "미래를 선도합니다"],
+      localTime: "오피스 현지 시각",
       eyebrow: "이너스 그룹",
       title: "통합을 통해",
       titleHighlight: "미래를 선도합니다",
       subtitle:
         "물류, 금융, 기술, 부동산을 통합하여 글로벌 시장의 혁신을 주도합니다. 우리는 경계를 초월하는 연결을 구축합니다.",
       cta: {
-        primary: "솔루션 살펴보기",
-        secondary: "비전에 동참하기",
+        primary: "다섯 계열사 보기",
+        secondary: "문의하기",
       },
     },
 
@@ -406,6 +456,7 @@ export const translations: Record<Locale, Translations> = {
       description:
         "이너스 그룹 생태계는 산업 전반에 걸쳐 종합적인 솔루션을 제공하기 위해 5개의 전문 계열사를 통합합니다.",
       learnMore: "자세히 보기",
+      visit: "바로가기",
       companies: [
         {
           name: "이너스 로지스틱스",
@@ -451,7 +502,7 @@ export const translations: Record<Locale, Translations> = {
       titleHighlight: "생태계",
       description:
         "물류, 기술, 금융의 융합을 통해 차별화된 가치를 창출합니다.",
-      cta: "접근 방식 알아보기",
+      cta: "문의하기",
       features: [
         {
           number: "01",
@@ -499,9 +550,9 @@ export const translations: Record<Locale, Translations> = {
         },
         message: "메시지",
         messagePlaceholder: "무엇을 도와드릴까요?",
-        submit: "보내기",
+        submit: "메시지 보내기",
         sending: "전송 중...",
-        success: "메시지를 보내주셔서 감사합니다! 곧 연락드리겠습니다.",
+        success: "메시지가 전송되었습니다. 곧 연락드리겠습니다.",
         error: "문제가 발생했습니다. 나중에 다시 시도해 주세요.",
         validation: {
           nameRequired: "이름은 2자 이상이어야 합니다",

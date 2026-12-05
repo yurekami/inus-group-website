@@ -9,34 +9,54 @@ const initialState: ContactFormState = {
   message: "",
 };
 
-const officeAddresses = {
-  korea: [
-    {
-      key: "hanam",
-      address:
-        "(SKYPOLIS) DA-1041 135, Misagangbyeonhangang-ro hanam-si, Gyeonggi-do",
-    },
-    {
-      key: "seoulIfc",
-      address:
-        "Two IFC Building, 10 Gukjegeumyung-ro, Yeongdeungpo-gu, Seoul",
-    },
-    {
-      key: "gangnam",
-      address: "(WeWork BLDG) 8F-112, 507. Teheran-ro, Gangnam-gu, Seoul",
-    },
-  ],
-  usa: [
-    { key: "irvine", address: "43 Corporate Park STE 201, Irvine CA 92606" },
-    { key: "raleigh", address: "4030 Wake Forest Rd, Raleigh, NC 27609" },
-  ],
-  singapore: [
-    {
-      key: "singapore",
-      address: "111 Somerset, #06-01I, 111 Somerset, 276306",
-    },
-  ],
-};
+type OfficeKey =
+  | "hanam"
+  | "seoulIfc"
+  | "gangnam"
+  | "irvine"
+  | "raleigh"
+  | "singapore";
+
+const offices: {
+  country: "southKorea" | "usa" | "singapore";
+  list: { key: OfficeKey; address: string }[];
+}[] = [
+  {
+    country: "southKorea",
+    list: [
+      {
+        key: "hanam",
+        address:
+          "(SKYPOLIS) DA-1041 135, Misagangbyeonhangang-ro hanam-si, Gyeonggi-do",
+      },
+      {
+        key: "seoulIfc",
+        address:
+          "Two IFC Building, 10 Gukjegeumyung-ro, Yeongdeungpo-gu, Seoul",
+      },
+      {
+        key: "gangnam",
+        address: "(WeWork BLDG) 8F-112, 507. Teheran-ro, Gangnam-gu, Seoul",
+      },
+    ],
+  },
+  {
+    country: "usa",
+    list: [
+      { key: "irvine", address: "43 Corporate Park STE 201, Irvine CA 92606" },
+      { key: "raleigh", address: "4030 Wake Forest Rd, Raleigh, NC 27609" },
+    ],
+  },
+  {
+    country: "singapore",
+    list: [
+      {
+        key: "singapore",
+        address: "111 Somerset, #06-01I, 111 Somerset, 276306",
+      },
+    ],
+  },
+];
 
 export function Contact() {
   const { t } = useLanguage();
@@ -44,35 +64,29 @@ export function Contact() {
     submitContact,
     initialState
   );
-
-  const successMessage = state.success ? t.contact.form.success : "";
+  const f = t.contact.form;
+  const hasFieldErrors = !!state.errors && Object.keys(state.errors).length > 0;
 
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section contact">
       <div className="container">
-        <div className="section-header animate-on-scroll">
-          <span className="section-eyebrow">{t.contact.eyebrow}</span>
-          <h2 className="section-title">
-            {t.contact.title}
-            <br />
-            <em>{t.contact.titleHighlight}</em>
-          </h2>
-          <p className="section-description">{t.contact.description}</p>
-        </div>
+        <h2 className="display contact-title">
+          {t.contact.title} {t.contact.titleHighlight}
+        </h2>
+        <p className="lede">{t.contact.description}</p>
 
-        <div className="contact-grid animate-on-scroll">
+        <div className="contact-grid">
           <div className="contact-form-wrapper">
             {state.success ? (
-              <div className="contact-success">
-                <span className="success-icon">✓</span>
-                <p>{successMessage}</p>
-              </div>
+              <p className="contact-success" role="status">
+                {f.success}
+              </p>
             ) : (
               <form action={formAction} className="contact-form">
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="name" className="form-label">
-                      {t.contact.form.name}
+                      {f.name}
                     </label>
                     <input
                       type="text"
@@ -80,33 +94,43 @@ export function Contact() {
                       name="name"
                       required
                       minLength={2}
+                      maxLength={100}
+                      autoComplete="name"
                       className="form-input"
-                      placeholder={t.contact.form.namePlaceholder}
+                      placeholder={f.namePlaceholder}
                       disabled={isPending}
+                      aria-describedby={
+                        state.errors?.name ? "name-error" : undefined
+                      }
                     />
                     {state.errors?.name && (
-                      <span className="form-error">
-                        {t.contact.form.validation.nameRequired}
+                      <span id="name-error" className="form-error">
+                        {f.validation.nameRequired}
                       </span>
                     )}
                   </div>
 
                   <div className="form-group">
                     <label htmlFor="email" className="form-label">
-                      {t.contact.form.email}
+                      {f.email}
                     </label>
                     <input
                       type="email"
                       id="email"
                       name="email"
                       required
+                      maxLength={254}
+                      autoComplete="email"
                       className="form-input"
-                      placeholder={t.contact.form.emailPlaceholder}
+                      placeholder={f.emailPlaceholder}
                       disabled={isPending}
+                      aria-describedby={
+                        state.errors?.email ? "email-error" : undefined
+                      }
                     />
                     {state.errors?.email && (
-                      <span className="form-error">
-                        {t.contact.form.validation.emailRequired}
+                      <span id="email-error" className="form-error">
+                        {f.validation.emailRequired}
                       </span>
                     )}
                   </div>
@@ -115,21 +139,23 @@ export function Contact() {
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="company" className="form-label">
-                      {t.contact.form.company}
+                      {f.company}
                     </label>
                     <input
                       type="text"
                       id="company"
                       name="company"
+                      maxLength={200}
+                      autoComplete="organization"
                       className="form-input"
-                      placeholder={t.contact.form.companyPlaceholder}
+                      placeholder={f.companyPlaceholder}
                       disabled={isPending}
                     />
                   </div>
 
                   <div className="form-group">
                     <label htmlFor="subject" className="form-label">
-                      {t.contact.form.subject}
+                      {f.subject}
                     </label>
                     <select
                       id="subject"
@@ -137,52 +163,45 @@ export function Contact() {
                       className="form-select"
                       disabled={isPending}
                     >
-                      <option value="general">
-                        {t.contact.form.subjects.general}
-                      </option>
-                      <option value="logistics">
-                        {t.contact.form.subjects.logistics}
-                      </option>
-                      <option value="technology">
-                        {t.contact.form.subjects.technology}
-                      </option>
-                      <option value="finance">
-                        {t.contact.form.subjects.finance}
-                      </option>
-                      <option value="trade">
-                        {t.contact.form.subjects.trade}
-                      </option>
-                      <option value="property">
-                        {t.contact.form.subjects.property}
-                      </option>
+                      {(
+                        Object.keys(f.subjects) as (keyof typeof f.subjects)[]
+                      ).map((key) => (
+                        <option key={key} value={key}>
+                          {f.subjects[key]}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
 
                 <div className="form-group">
                   <label htmlFor="message" className="form-label">
-                    {t.contact.form.message}
+                    {f.message}
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     minLength={10}
-                    rows={5}
+                    maxLength={5000}
+                    rows={4}
                     className="form-textarea"
-                    placeholder={t.contact.form.messagePlaceholder}
+                    placeholder={f.messagePlaceholder}
                     disabled={isPending}
+                    aria-describedby={
+                      state.errors?.message ? "message-error" : undefined
+                    }
                   />
                   {state.errors?.message && (
-                    <span className="form-error">
-                      {t.contact.form.validation.messageRequired}
+                    <span id="message-error" className="form-error">
+                      {f.validation.messageRequired}
                     </span>
                   )}
                 </div>
 
                 {state.message && !state.success && (
-                  <div className="form-message form-message-error">
-                    {t.contact.form.validation.fixErrors}
+                  <div className="form-message" role="alert">
+                    {hasFieldErrors ? f.validation.fixErrors : f.error}
                   </div>
                 )}
 
@@ -191,17 +210,8 @@ export function Contact() {
                   className="btn btn-primary form-submit"
                   disabled={isPending}
                 >
-                  <span>
-                    {isPending ? (
-                      <>
-                        <span className="spinner" />
-                        {t.contact.form.sending}
-                      </>
-                    ) : (
-                      t.contact.form.submit
-                    )}
-                  </span>
-                  {!isPending && <span className="btn-arrow">→</span>}
+                  {isPending && <span className="spinner" />}
+                  {isPending ? f.sending : f.submit}
                 </button>
               </form>
             )}
@@ -210,10 +220,10 @@ export function Contact() {
           <div className="contact-info">
             <div className="contact-block">
               <h3>{t.contact.info.title}</h3>
-              <a href="tel:+82021800-9584" className="contact-link">
+              <a href="tel:+82218009584" className="contact-link">
                 +82 02 1800-9584
               </a>
-              <a href="tel:+82031-8028-7110" className="contact-link">
+              <a href="tel:+823180287110" className="contact-link">
                 +82 031-8028-7110
               </a>
               <a href="mailto:admin@inus-group.com" className="contact-link">
@@ -221,53 +231,19 @@ export function Contact() {
               </a>
             </div>
 
-            <div className="contact-block">
-              <h3>{t.contact.info.southKorea}</h3>
-              {officeAddresses.korea.map((office) => (
-                <div key={office.key} className="address-group">
-                  <span className="address-label">
-                    {
-                      t.contact.info.offices[
-                        office.key as keyof typeof t.contact.info.offices
-                      ]
-                    }
-                  </span>
-                  <p className="address-text">{office.address}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="contact-block">
-              <h3>{t.contact.info.usa}</h3>
-              {officeAddresses.usa.map((office) => (
-                <div key={office.key} className="address-group">
-                  <span className="address-label">
-                    {
-                      t.contact.info.offices[
-                        office.key as keyof typeof t.contact.info.offices
-                      ]
-                    }
-                  </span>
-                  <p className="address-text">{office.address}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="contact-block">
-              <h3>{t.contact.info.singapore}</h3>
-              {officeAddresses.singapore.map((office) => (
-                <div key={office.key} className="address-group">
-                  <span className="address-label">
-                    {
-                      t.contact.info.offices[
-                        office.key as keyof typeof t.contact.info.offices
-                      ]
-                    }
-                  </span>
-                  <p className="address-text">{office.address}</p>
-                </div>
-              ))}
-            </div>
+            {offices.map((group) => (
+              <div key={group.country} className="contact-block">
+                <h3>{t.contact.info[group.country]}</h3>
+                {group.list.map((office) => (
+                  <address key={office.key} className="address-group">
+                    <span className="address-label">
+                      {t.contact.info.offices[office.key]}
+                    </span>
+                    {office.address}
+                  </address>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>

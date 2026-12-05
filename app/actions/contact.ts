@@ -98,6 +98,9 @@ export async function submitContact(
     email: formData.get("email") as string,
     message: formData.get("message") as string,
   };
+  // Optional fields: trimmed and capped, never required
+  const company = ((formData.get("company") as string) || "").trim().slice(0, 200);
+  const topic = ((formData.get("subject") as string) || "general").trim().slice(0, 40);
 
   // Validation with max lengths
   const errors: ContactFormState["errors"] = {};
@@ -128,11 +131,13 @@ export async function submitContact(
         from: "INUS Group Website <noreply@inus-group.com>",
         to: "admin@inus-group.com",
         replyTo: rawData.email,
-        subject: `Contact Form: Message from ${rawData.name}`,
+        subject: `Contact Form (${topic}): Message from ${rawData.name}`,
         html: `
           <h2>New Contact Form Submission</h2>
           <p><strong>Name:</strong> ${escapeHtml(rawData.name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(rawData.email)}</p>
+          <p><strong>Company:</strong> ${escapeHtml(company || "-")}</p>
+          <p><strong>Topic:</strong> ${escapeHtml(topic)}</p>
           <p><strong>Message:</strong></p>
           <p>${escapeHtml(rawData.message).replace(/\n/g, "<br>")}</p>
         `,
@@ -141,6 +146,8 @@ New Contact Form Submission
 
 Name: ${rawData.name}
 Email: ${rawData.email}
+Company: ${company || "-"}
+Topic: ${topic}
 Message:
 ${rawData.message}
         `,
